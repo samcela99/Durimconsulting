@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durim Consulting – Swing trading forex</title>
+<meta name="description" content="Swing trading en forex guiado por el análisis macro. PAMM y Copy Trading desde 500 €, fondos siempre a tu nombre en el bróker.">
+<link rel="canonical" href="https://durimconsulting.com/es/">
+<link rel="alternate" hreflang="it" href="https://durimconsulting.com/">
+<link rel="alternate" hreflang="en" href="https://durimconsulting.com/en/">
+<link rel="alternate" hreflang="es" href="https://durimconsulting.com/es/">
+<link rel="alternate" hreflang="de" href="https://durimconsulting.com/de/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="Durim Consulting">
+<meta property="og:description" content="Swing trading en forex guiado por el análisis macro. PAMM y Copy Trading desde 500 €, fondos siempre a tu nombre en el bróker.">
+<meta property="og:image" content="https://durimconsulting.com/assets/og.png">
+<meta property="og:url" content="https://durimconsulting.com/es/">
+<meta name="theme-color" content="#0e1116">
+<style>
+@font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(/assets/fonts/instrument-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(/assets/fonts/instrument-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(/assets/fonts/instrument-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(/assets/fonts/instrument-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+</style>
+<style>
+body{margin:0;background:#f6f4ef}
+a{color:#0e1116}a:hover{color:#0a6b4f}
+.num{font-variant-numeric:tabular-nums}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,107,79,.55)}70%{box-shadow:0 0 0 12px rgba(10,107,79,0)}100%{box-shadow:0 0 0 0 rgba(10,107,79,0)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@keyframes count{from{--n:0}to{--n:500}}
+.count{animation:count 2.2s cubic-bezier(.2,.7,.2,1) .4s both;counter-reset:n var(--n)}
+.count::after{content:counter(n)}
+.line{stroke-dasharray:1400;animation:draw 2.6s cubic-bezier(.6,0,.2,1) .3s both}
+.area{animation:fadein 1.2s ease 2.2s both}
+.dot{animation:fadein .4s ease 2.8s both}
+.hero-in{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-in2{animation:rise 1s cubic-bezier(.2,.7,.2,1) .15s both}
+.hero-in3{animation:rise 1s cubic-bezier(.2,.7,.2,1) .3s both}
+.track{animation:marquee 38s linear infinite}
+.live{animation:pulse 2s infinite}
+.bar{transform-origin:50% 100%}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  .revL{animation:slideL linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .revR{animation:slideR linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .bar{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}
+</style>
+<style>html{scroll-behavior:smooth}html,body{overflow-x:clip}img{max-width:100%}
+@media (max-width:760px){h1{font-size:52px!important}h2{font-size:42px!important}h3{font-size:32px!important}
+section{padding-left:20px!important;padding-right:20px!important}#start>div{padding:48px 24px!important}
+header nav>div{gap:4px 18px!important;font-size:14px!important}}
+@media (prefers-reduced-motion:reduce){*:not(.count):not(.count::after){animation:none!important}}</style>
+</head>
+<body>
+<div style="background: #f6f4ef; color: #0e1116; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+
+<div style="background: #0e1116; color: #c9ccd1; font-size: 13px; line-height: 1.5; padding: 10px 24px; text-align: center">Operar con productos apalancados como forex y CFD conlleva un alto nivel de riesgo y puede no ser adecuado para todos los inversores. Podrías perder parte o la totalidad de tu capital. Las rentabilidades pasadas no garantizan rentabilidades futuras.</div>
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(246,244,239,.94); border-bottom: 1px solid #dcd8cf">
+<nav aria-label="Principal" style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 12px; color: #0e1116">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 120 120"><rect x="18" y="66" width="22" height="36" rx="4" fill="#0e1116"></rect><rect x="49" y="44" width="22" height="58" rx="4" fill="#0e1116"></rect><rect x="80" y="18" width="22" height="84" rx="4" fill="#0a6b4f"></rect></svg>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; line-height: .9">Durim</span><span style="font-size: 9.5px; letter-spacing: 3.6px; font-weight: 600; line-height: 1; color: #3d434c">CONSULTING</span></span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 30px; font-size: 15px; font-weight: 500">
+<a href="#strategies" style="text-decoration: none; padding: 10px 0">Estrategias</a>
+<a href="#performance" style="text-decoration: none; padding: 10px 0">Rendimiento</a>
+<a href="#how" style="text-decoration: none; padding: 10px 0">Cómo funciona</a>
+<a href="#about" style="text-decoration: none; padding: 10px 0">Quiénes somos</a>
+<a href="#regulation" style="text-decoration: none; padding: 10px 0">Riesgos</a>
+<div role="group" aria-label="Idioma" style="display: flex; gap: 4px; font-size: 13px; font-weight: 600; letter-spacing: 1px"><a href="/en/" hreflang="en" lang="en" style="text-decoration: none; padding: 10px 6px; color: #5b616b; border-bottom: 2px solid transparent">EN</a><a href="/" hreflang="it" lang="it" style="text-decoration: none; padding: 10px 6px; color: #5b616b; border-bottom: 2px solid transparent">IT</a><a href="/es/" hreflang="es" lang="es" aria-current="page" style="text-decoration: none; padding: 10px 6px; color: #0e1116; border-bottom: 2px solid #0e1116">ES</a><a href="/de/" hreflang="de" lang="de" style="text-decoration: none; padding: 10px 6px; color: #5b616b; border-bottom: 2px solid transparent">DE</a></div>
+<a href="#start" style="text-decoration: none; padding: 12px 22px; background: #0a6b4f; color: #ffffff; border-radius: 999px; font-weight: 600">Empieza ahora</a>
+</div>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div class="hero-in" style="display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #0a6b4f"><span class="live" style="width: 9px; height: 9px; border-radius: 50%; background: #0a6b4f; display: inline-block"></span>Verificado en Myfxbook</div>
+<h1 class="hero-in2" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 84px; line-height: .98; letter-spacing: -1px">Tu capital,<br><em>operado por profesionales.</em></h1>
+<p class="hero-in3" style="margin: 0; max-width: 520px; font-size: 19px; color: #3d434c">Swing trading en forex, a través de PAMM o Copy Trading. Tu dinero se queda en tu propia cuenta con nuestros brókers asociados. Empieza desde 500 €.</p>
+<div class="hero-in3" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#start" style="text-decoration: none; padding: 16px 30px; background: #0a6b4f; color: #ffffff; border-radius: 999px; font-weight: 600">Empieza desde 500 €</a>
+<a href="#performance" style="text-decoration: none; padding: 15px 28px; border: 1.5px solid #0e1116; border-radius: 999px; font-weight: 600">Ver resultados verificados</a>
+</div>
+</div>
+<figure style="margin: 0; background: #ffffff; border: 1px solid #dcd8cf; border-radius: 20px; padding: 28px; box-shadow: 0 30px 60px -30px rgba(14,17,22,.25)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
+<div>
+<div style="font-size: 13px; color: #5b616b; font-weight: 500">Crecimiento de la estrategia</div>
+<div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 1.1">Durim Macro Swing</div>
+</div>
+<div style="display: flex; gap: 6px; font-size: 13px; font-weight: 600">
+<span style="padding: 6px 12px; border-radius: 999px; background: #eef3f0; color: #0a6b4f">PAMM</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #f1efe9; color: #3d434c">Copy</span>
+</div>
+</div>
+<svg role="img" aria-label="Gráfico ilustrativo de crecimiento" viewBox="0 0 560 280" style="width: 100%; height: auto; display: block; margin-top: 18px">
+<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a6b4f" stop-opacity=".22"></stop><stop offset="1" stop-color="#0a6b4f" stop-opacity="0"></stop></linearGradient></defs>
+<g stroke="#ebe8e1" stroke-width="1"><path d="M0 60 H560 M0 130 H560 M0 200 H560 M0 270 H560"></path></g>
+<path class="area" d="M0 250 C40 246 60 236 90 232 C120 228 140 238 170 222 C200 206 220 214 250 196 C280 178 300 188 330 164 C360 140 380 152 410 128 C440 104 460 118 490 92 C515 72 535 70 560 56 L560 270 L0 270 Z" fill="url(#ar)"></path>
+<path class="line" d="M0 250 C40 246 60 236 90 232 C120 228 140 238 170 222 C200 206 220 214 250 196 C280 178 300 188 330 164 C360 140 380 152 410 128 C440 104 460 118 490 92 C515 72 535 70 560 56" fill="none" stroke="#0a6b4f" stroke-width="3" stroke-linecap="round"></path>
+<circle class="dot" cx="560" cy="56" r="6" fill="#0a6b4f"></circle>
+</svg>
+<figcaption style="margin-top: 10px; font-size: 12px; color: #6b717a">Gráfico ilustrativo. Resultados reales verificados de forma independiente en Myfxbook.</figcaption>
+</figure>
+</section>
+
+<div aria-hidden="true" style="border-top: 1px solid #dcd8cf; border-bottom: 1px solid #dcd8cf; overflow: hidden; background: #ffffff">
+<div class="track" style="display: flex; width: max-content; gap: 56px; padding: 16px 0; font-size: 14px; font-weight: 600; letter-spacing: 2px; color: #3d434c">
+<span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>AUD/USD</span><span>USD/CHF</span><span>USD/CAD</span><span>NZD/USD</span><span>EUR/GBP</span><span>EUR/JPY</span><span>GBP/JPY</span>
+<span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>AUD/USD</span><span>USD/CHF</span><span>USD/CAD</span><span>NZD/USD</span><span>EUR/GBP</span><span>EUR/JPY</span><span>GBP/JPY</span>
+</div>
+</div>
+
+<section aria-label="Datos clave" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0">
+<div class="reveal" style="padding: 8px 28px; border-left: 1px solid #dcd8cf">
+<div class="num" style="font-family: 'Instrument Serif', Georgia, serif; font-size: 72px; line-height: 1">€<span class="count"></span></div>
+<div style="margin-top: 8px; color: #3d434c">Inversión mínima</div>
+</div>
+<div class="reveal" style="padding: 8px 28px; border-left: 1px solid #dcd8cf">
+<div class="num" style="font-family: 'Instrument Serif', Georgia, serif; font-size: 72px; line-height: 1">5%<span style="font-size: 32px; vertical-align: top">*</span></div>
+<div style="margin-top: 8px; color: #3d434c">Rentabilidad media [mensual]</div>
+</div>
+<div class="reveal" style="padding: 8px 28px; border-left: 1px solid #dcd8cf">
+<div class="num" style="font-family: 'Instrument Serif', Georgia, serif; font-size: 72px; line-height: 1">2</div>
+<div style="margin-top: 8px; color: #3d434c">Estrategias: PAMM y Copy Trading</div>
+</div>
+<div class="reveal" style="padding: 8px 28px; border-left: 1px solid #dcd8cf; border-right: 1px solid #dcd8cf">
+<div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 44px; line-height: 1.2">0 €</div>
+<div style="margin-top: 8px; color: #3d434c">Costes de gestión o de entrada</div>
+</div>
+<p style="grid-column: 1 / -1; margin: 28px 0 0; font-size: 13px; color: #6b717a">*Media histórica de [periodo], verificada en Myfxbook. Las rentabilidades no están garantizadas y las pasadas no garantizan las futuras.</p>
+</section>
+
+<section id="strategies" style="background: #0e1116; color: #f3f1ec; padding: 104px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<div style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #6fd1a8">Nuestras estrategias</div>
+<h2 style="margin: 14px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1">Dos formas de invertir<br><em>con nosotros.</em></h2>
+</div>
+<p style="margin: 0; max-width: 420px; color: #b7bcc4">Elige cuánto quieres implicarte. En ambos casos tu dinero está en una cuenta a tu nombre y puedes seguir cada operación en tiempo real.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px">
+<article class="revL" style="background: #161a21; border: 1px solid #262c36; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#6fd1a8" stroke-width="2"><rect x="3" y="3" width="46" height="46" rx="12"></rect><circle cx="26" cy="20" r="6"></circle><path d="M14 38 C16 31 21 28 26 28 C31 28 36 31 38 38"></path></svg>
+<span style="font-size: 13px; padding: 6px 14px; border: 1px solid #39414d; border-radius: 999px; color: #c9ccd1">Desde 500 €</span>
+</div>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1">Cuenta PAMM</h3>
+<p style="margin: 0; color: #b7bcc4">Asignas capital a una cuenta gestionada por profesionales. Nuestros traders ejecutan la estrategia y las ganancias o pérdidas se reparten en proporción a tu participación.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #e3e5e8">
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Gestión completa, sin necesidad de experiencia</li>
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Dos estrategias: con stop loss o discrecional</li>
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Fondos a tu nombre en nuestro bróker asociado</li>
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Comisión del 30 %, solo sobre beneficios</li>
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Retiros según las condiciones del bróker</li>
+</ul>
+<a href="#start" style="align-self: flex-start; margin-top: 8px; text-decoration: none; padding: 14px 26px; background: #f3f1ec; color: #0e1116; border-radius: 999px; font-weight: 600">Abre una cuenta PAMM</a>
+</article>
+<article class="revR" style="background: #161a21; border: 1px solid #262c36; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#6fd1a8" stroke-width="2"><rect x="3" y="3" width="46" height="46" rx="12"></rect><rect x="13" y="15" width="16" height="16" rx="3"></rect><rect x="23" y="23" width="16" height="16" rx="3"></rect></svg>
+<span style="font-size: 13px; padding: 6px 14px; border: 1px solid #39414d; border-radius: 999px; color: #c9ccd1">Desde 500 €</span>
+</div>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1">Copy Trading</h3>
+<p style="margin: 0; color: #b7bcc4">Conecta tu propia cuenta de trading y replica automáticamente las operaciones de nuestra estrategia, ajustadas a tu saldo y al nivel de riesgo que elijas.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #e3e5e8">
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Estrategia con stop loss en cada operación</li>
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Control total de tu dinero en todo momento</li>
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Ves cada posición en directo y dejas de copiar cuando quieras</li>
+<li style="display: flex; gap: 12px"><span style="color: #6fd1a8">—</span>Desde 20.000 €: también la estrategia discrecional</li>
+</ul>
+<a href="#start" style="align-self: flex-start; margin-top: 8px; text-decoration: none; padding: 14px 26px; background: #f3f1ec; color: #0e1116; border-radius: 999px; font-weight: 600">Empieza con copy trading</a>
+</article>
+</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; color: #f3f1ec">Elige tu perfil de riesgo</h3>
+<span style="font-size: 14px; color: #8f959e">El mismo enfoque macro swing, dos formas de gestionar el riesgo</span>
+</div>
+<div style="overflow-x: auto; border: 1px solid #262c36; border-radius: 20px">
+<table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 16px; color: #e3e5e8">
+<thead>
+<tr style="text-align: left; color: #8f959e; font-size: 13px; letter-spacing: 2px; text-transform: uppercase">
+<th style="padding: 18px 28px; font-weight: 600">Estrategia</th>
+<th style="padding: 18px 20px; font-weight: 600">Gestión del riesgo</th>
+<th style="padding: 18px 20px; font-weight: 600">PAMM</th>
+<th style="padding: 18px 28px 18px 20px; font-weight: 600">Copy Trading</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-top: 1px solid #262c36">
+<td style="padding: 22px 28px"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; color: #f3f1ec">Macro Swing · SL</div><div style="font-size: 14px; color: #8f959e">Riesgo estándar</div></td>
+<td style="padding: 22px 20px">Stop loss fijo en cada operación</td>
+<td style="padding: 22px 20px">Desde 500 €</td>
+<td style="padding: 22px 28px 22px 20px">Desde 500 €</td>
+</tr>
+<tr style="border-top: 1px solid #262c36">
+<td style="padding: 22px 28px"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; color: #f3f1ec">Macro Swing · Discrecional</div><div style="font-size: 14px; color: #e8a25b">Riesgo más alto</div></td>
+<td style="padding: 22px 20px">Sin stop loss fijo; posiciones gestionadas activamente por nuestros traders</td>
+<td style="padding: 22px 20px">Desde [500 €]</td>
+<td style="padding: 22px 28px 22px 20px">Desde 20.000 €</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #8f959e">Sin stop loss, una sola posición puede generar pérdidas mayores. La estrategia discrecional solo es adecuada para inversores que entienden y aceptan un nivel de riesgo más alto.</p>
+</div>
+<div class="reveal" style="border: 1px solid #262c36; border-radius: 20px; padding: 36px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; align-items: center">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; line-height: .9; color: #6fd1a8">30%</span>
+<span style="font-size: 15px; color: #b7bcc4; line-height: 1.4">de los beneficios netos.<br>Nada más.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 22px; color: #f3f1ec">Solo ganamos si tú ganas</h3>
+<p style="margin: 0; color: #b7bcc4">Una única comisión para ambas estrategias: sin comisiones de gestión ni de entrada. Si tu cuenta está por debajo del capital depositado, no cobramos nada hasta que vuelva a estar en beneficio.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 56px">
+<div class="reveal" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #0a6b4f">Cómo funciona</div>
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1">En marcha<br><em>en cuatro pasos.</em></h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<li class="reveal" style="background: #ffffff; border: 1px solid #dcd8cf; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 56px; line-height: 1; color: #0a6b4f">01</span>
+<h3 style="margin: 0; font-size: 21px">Abre tu cuenta</h3>
+<p style="margin: 0; color: #3d434c; font-size: 16px">Elige uno de nuestros brókers asociados (Ultima Markets, FPG Markets o Axi) y completa la verificación de identidad.</p>
+</li>
+<li class="reveal" style="background: #ffffff; border: 1px solid #dcd8cf; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 56px; line-height: 1; color: #0a6b4f">02</span>
+<h3 style="margin: 0; font-size: 21px">Deposita desde 500 €</h3>
+<p style="margin: 0; color: #3d434c; font-size: 16px">Depositas directamente en tu propia cuenta. Nunca custodiamos tu dinero.</p>
+</li>
+<li class="reveal" style="background: #ffffff; border: 1px solid #dcd8cf; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 56px; line-height: 1; color: #0a6b4f">03</span>
+<h3 style="margin: 0; font-size: 21px">Elige tu estrategia</h3>
+<p style="margin: 0; color: #3d434c; font-size: 16px">Únete al PAMM o al Copy Trading y elige tu perfil de riesgo: con stop loss o discrecional.</p>
+</li>
+<li class="reveal" style="background: #ffffff; border: 1px solid #dcd8cf; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 56px; line-height: 1; color: #0a6b4f">04</span>
+<h3 style="margin: 0; font-size: 21px">Síguelo en directo</h3>
+<p style="margin: 0; color: #3d434c; font-size: 16px">Sigue cada operación y tus resultados 24/7 desde tu área de cliente.</p>
+</li>
+</ol>
+</section>
+
+<section id="performance" style="background: #ffffff; border-top: 1px solid #dcd8cf; border-bottom: 1px solid #dcd8cf; padding: 104px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
+<div class="revL" style="display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #0a6b4f">Rendimiento verificado</div>
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1">Cada resultado,<br><em>verificado por terceros.</em></h2>
+<p style="margin: 0; color: #3d434c">Nuestro historial se publica en directo en Myfxbook, verificado directamente desde la cuenta de trading. Sin capturas de pantalla ni cifras retocadas.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+<a href="#performance" style="text-decoration: none; padding: 15px 28px; background: #0e1116; color: #ffffff; border-radius: 999px; font-weight: 600">Ver perfil de Myfxbook</a>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6b717a">Las rentabilidades pasadas no garantizan las futuras. El trading conlleva riesgo de pérdida de capital.</p>
+</div>
+<div class="revR" style="background: #f6f4ef; border: 1px dashed #b9b4a8; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="font-weight: 600">Rentabilidad mensual</div>
+<div style="font-size: 13px; color: #6b717a">[Widget de Myfxbook en directo]</div>
+</div>
+<div aria-hidden="true" style="height: 220px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: end; border-bottom: 1px solid #cfcabe">
+<div class="bar" style="height: 40%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 55%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 30%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 62%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 48%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 70%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 36%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 58%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 66%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 44%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 74%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+<div class="bar" style="height: 52%; background: #c9d9d1; border-radius: 6px 6px 0 0"></div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6b717a; text-align: center">Barras de ejemplo. Aquí irán los datos en directo de Myfxbook.</p>
+</div>
+</div>
+</section>
+
+<section aria-label="Por qué nosotros" style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0a6b4f" stroke-width="2"><path d="M20 4 L34 10 V20 C34 28 28 34 20 36 C12 34 6 28 6 20 V10 Z"></path><path d="M14 20 L18 24 L26 15"></path></svg>
+<h3 style="margin: 0; font-size: 22px">Tu dinero sigue siendo tuyo</h3>
+<p style="margin: 0; color: #3d434c">Los fondos están en una cuenta a tu nombre en el bróker asociado. Nunca los tenemos nosotros: puedes retirar según las condiciones del bróker.</p>
+</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0a6b4f" stroke-width="2"><circle cx="20" cy="20" r="15"></circle><path d="M20 11 V20 L26 24"></path></svg>
+<h3 style="margin: 0; font-size: 22px">Transparentes</h3>
+<p style="margin: 0; color: #3d434c">Historial en directo en Myfxbook y acceso en tiempo real a cada posición de tu cuenta.</p>
+</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0a6b4f" stroke-width="2"><path d="M6 30 H34"></path><path d="M10 30 V20 M18 30 V12 M26 30 V17 M34 30 V8"></path></svg>
+<h3 style="margin: 0; font-size: 22px">Riesgo controlado</h3>
+<p style="margin: 0; color: #3d434c">Riesgo definido por operación y un drawdown máximo del [X] %. Elige la estrategia con stop loss fijo o la discrecional.</p>
+</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0a6b4f" stroke-width="2"><circle cx="15" cy="15" r="6"></circle><circle cx="27" cy="17" r="5"></circle><path d="M5 33 C6 26 10 23 15 23 C20 23 24 26 25 33 M24 24 C26 23 33 23 35 31"></path></svg>
+<h3 style="margin: 0; font-size: 22px">Swing, no ruido</h3>
+<p style="margin: 0; color: #3d434c">Mantenemos posiciones durante días, no minutos, en los principales pares de forex, guiados por el análisis macro.</p>
+</div>
+</section>
+
+<section id="about" style="background: #ffffff; border-top: 1px solid #dcd8cf; border-bottom: 1px solid #dcd8cf; padding: 104px 24px; margin-bottom: 104px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
+<div class="revL" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="/assets/samuel.jpg" alt="Samuel, cofundador de Durim Consulting" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 18px; border: 1px solid #dcd8cf; background: #ebe8e1">
+<figcaption><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; line-height: 1.1">Samuel</div><div style="font-size: 14px; color: #5b616b">Cofundador · Trader</div></figcaption>
+</figure>
+<figure style="margin: 48px 0 0; display: flex; flex-direction: column; gap: 12px">
+<img src="/assets/durim.jpg" alt="Durim, cofundador de Durim Consulting" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 18px; border: 1px solid #dcd8cf; background: #ebe8e1">
+<figcaption><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; line-height: 1.1">Durim</div><div style="font-size: 14px; color: #5b616b">Cofundador · Trader</div></figcaption>
+</figure>
+</div>
+<div class="revR" style="display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; color: #0a6b4f">Quiénes somos</div>
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1">Dos hermanos,<br><em>una estrategia.</em></h2>
+<p style="margin: 0; font-size: 19px; color: #0e1116">Somos Samuel y Durim. Nos apasionan los mercados desde 2023, y desde hace tres años el trading es nuestro trabajo a tiempo completo: los años en los que empezamos a ser rentables de forma constante.</p>
+<p style="margin: 0; color: #3d434c">Decidimos no tener prisa. Primero dejamos pasar el tiempo, ganamos experiencia y construimos un historial verificable; solo entonces abrimos nuestra estrategia al capital de otras personas. Hoy la operamos con la misma disciplina en nuestras propias cuentas.</p>
+<p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 26px">— Samuel y Durim</p>
+</div>
+</div>
+</section>
+
+<section id="start" style="padding: 0 24px 104px">
+<div class="reveal" style="max-width: 1240px; margin: 0 auto; background: #0a6b4f; color: #ffffff; border-radius: 28px; padding: 72px 48px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 68px; line-height: 1">Empieza a invertir<br><em>desde 500 €.</em></h2>
+<p style="margin: 0; max-width: 560px; font-size: 18px; color: #e3f1ea">Habla con nuestro equipo, elige tu estrategia y abre tu cuenta en minutos.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<a href="https://wa.me/393403802728?text=Hola%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20para%20empezar%20con%20Durim%20Consulting." target="_blank" rel="noopener" style="text-decoration: none; padding: 16px 32px; background: #ffffff; color: #0e1116; border-radius: 999px; font-weight: 600">Empieza ahora</a>
+<a href="https://wa.me/393403802728?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20llamada%20con%20Durim%20Consulting." target="_blank" rel="noopener" style="text-decoration: none; padding: 15px 30px; border: 1.5px solid #ffffff; color: #ffffff; border-radius: 999px; font-weight: 600">Escríbenos por WhatsApp</a>
+</div>
+</div>
+</section>
+
+<footer id="regulation" style="background: #0e1116; color: #b7bcc4; padding: 72px 24px 40px; font-size: 14px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px"><svg role="img" aria-label="Durim Consulting" width="44" height="44" viewBox="0 0 120 120"><rect x="18" y="66" width="22" height="36" rx="4" fill="#f6f4ef"></rect><rect x="49" y="44" width="22" height="58" rx="4" fill="#f6f4ef"></rect><rect x="80" y="18" width="22" height="84" rx="4" fill="#3fbf8f"></rect></svg><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: .9; color: #f3f1ec">Durim</span><span style="font-size: 10.5px; letter-spacing: 4px; font-weight: 600; line-height: 1; color: #c9ccd1">CONSULTING</span></span></div>
+<span>Dubái, Emiratos Árabes Unidos</span>
+<span>WhatsApp · <a href="https://wa.me/393403802728" target="_blank" rel="noopener" style="color: #b7bcc4">+39 340 380 2728</a></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="color: #f3f1ec; font-weight: 600">Brókers asociados</span>
+<span>Ultima Markets · FPG Markets · Axi</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="color: #f3f1ec; font-weight: 600">Legal</span>
+<a href="#risk" style="color: #b7bcc4">Aviso de riesgos</a>
+</div>
+</div>
+<div id="risk" style="border-top: 1px solid #262c36; padding-top: 28px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.6; color: #8f959e">
+<p style="margin: 0"><strong style="color: #c9ccd1">Advertencia de riesgo:</strong> El forex y los CFD son instrumentos complejos y conllevan un alto riesgo de perder dinero rápidamente debido al apalancamiento. Debes considerar si comprendes cómo funcionan estos productos y si puedes permitirte asumir un alto riesgo de perder tu dinero. Las rentabilidades pasadas no son un indicador fiable de resultados futuros. Nada de lo contenido en este sitio constituye asesoramiento de inversión.</p>
+<p style="margin: 0">Las cuentas de los clientes se abren con las entidades internacionales (offshore) de nuestros brókers asociados Ultima Markets, FPG Markets y Axi, que pueden no ofrecer las mismas protecciones al inversor que los brókers regulados en la UE. Comisión de rendimiento: 30 % de los beneficios netos, cobrada solo por encima del capital depositado. Los servicios no están disponibles en todas las jurisdicciones. Durim Consulting no es un intermediario autorizado ni supervisado por autoridades financieras.</p>
+<p style="margin: 0">© 2026 Durim Consulting. Todos los derechos reservados.</p>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
